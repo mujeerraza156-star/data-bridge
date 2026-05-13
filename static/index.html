@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataBridge | Instant Cross-Device Sharing</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Landing View -->
+        <section id="landing-view" class="view active">
+            <div class="hero">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <h1>Data<span>Bridge</span></h1>
+                </div>
+                <p class="subtitle">Share files and text across devices instantly. No account needed.</p>
+                <button id="create-room-btn" class="btn-primary">
+                    <span class="icon">🚀</span> Create Secure Room
+                </button>
+                <div class="divider"><span>OR</span></div>
+                <div class="join-room">
+                    <input type="text" id="join-room-id" placeholder="Enter Room Code (e.g. ABC-123)">
+                    <button id="join-room-btn" class="btn-secondary">Join</button>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <span class="f-icon">🔒</span>
+                    <h3>Secure</h3>
+                    <p>Rooms are private and temporary.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="f-icon">⚡</span>
+                    <h3>Instant</h3>
+                    <p>Real-time sync across all connected devices.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="f-icon">📱</span>
+                    <h3>Cross-Platform</h3>
+                    <p>Works on any device with a browser.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Room View -->
+        <section id="room-view" class="view">
+            <header class="room-header">
+                <div class="room-info">
+                    <button id="back-btn" class="btn-icon">←</button>
+                    <div class="room-badge">
+                        <span class="label">ROOM ID:</span>
+                        <span id="display-room-id" class="value">------</span>
+                    </div>
+                </div>
+                <div class="room-actions">
+                    <button id="copy-link-btn" class="btn-secondary sm">Copy Link</button>
+                    <button id="qr-btn" class="btn-secondary sm">QR Code</button>
+                </div>
+            </header>
+
+            <main class="room-content">
+                <div class="content-grid">
+                    <!-- Text Sync Card -->
+                    <div class="card text-card">
+                        <div class="card-header">
+                            <h3>Shared Text</h3>
+                            <span id="sync-status" class="status-indicator"></span>
+                        </div>
+                        <textarea id="shared-text" placeholder="Type or paste text here to share..."></textarea>
+                    </div>
+
+                    <!-- File Sync Card -->
+                    <div class="card file-card">
+                        <div class="card-header">
+                            <h3>Shared Files</h3>
+                            <div class="upload-group">
+                                <span id="file-sync-status" class="status-indicator"></span>
+                                <label for="file-upload" class="btn-primary sm">Upload File</label>
+                            </div>
+                            <input type="file" id="file-upload" hidden>
+                        </div>
+                        <div id="file-list" class="file-list">
+                            <div class="empty-state">No files shared yet.</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </section>
+
+        <!-- QR Modal -->
+        <div id="qr-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3>Scan to Join</h3>
+                <canvas id="qr-canvas"></canvas>
+                <p id="qr-url"></p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
